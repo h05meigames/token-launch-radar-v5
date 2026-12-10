@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — what a launch would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Every protocol that records no token, ranked by what its launch would be worth — priced on its peers, not on hype.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <select id="sort" aria-label="Sort by">
+      <option value="implied">Sort: implied value ↓</option>
+      <option value="tvl">Sort: TVL ↓</option>
+      <option value="change">Sort: 7d change ↓</option>
+      <option value="age">Sort: oldest first</option>
+      <option value="window">Sort: soonest launch</option>
+    </select>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th>
+          <th>Launch window</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="board-note"></p>
+  </section>
+
+  <section class="two-col">
+    <div>
+      <h2>How the price is set — live-token comparables</h2>
+      <p class="lede">Each category's multiple is the median market-cap / TVL of the protocols in it that already trade. A category with fewer than 3 trading peers falls back to the global median.</p>
+      <table class="mini" id="comps">
+        <thead><tr><th>Category</th><th class="num">Peers</th><th class="num">Median MCap / TVL</th></tr></thead>
+        <tbody id="comp-rows"></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Largest live tokens, at market value</h2>
+      <p class="lede">The market's own numbers — never a model — for the protocols that already trade. These are the comparables the board is priced from.</p>
+      <table class="mini" id="live">
+        <thead><tr><th>Protocol</th><th class="num">Market cap</th><th class="num">TVL</th><th class="num">MCap / TVL</th></tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method">
+    <h2>Methodology</h2>
+    <p><strong>Implied value = TVL × category multiple × growth × inflow × timing × breadth</strong>, held to 2%–200% of TVL so no protocol is wildly over- or under-valued against its comparables. The category multiple is the median market-cap / TVL of live-token protocols in the same category (≥ 3 peers, else the global median). Growth is the 7-day TVL change, clamped to −50%…+100% and weighted 0.6, so one wild week cannot dominate. Inflow is the week's dollar flow against the category's median positive weekly inflow, log-scaled. Timing is a bell over tokenless age peaking near two years: very new protocols have not earned a launch yet, very overdue ones have had their window. Breadth gives a little credit for running on more than one chain.</p>
+    <p>The board covers the whole 40-protocol watchlist plus the largest launch candidates below the $50,000,000 floor. A protocol is a launch candidate when its record shows no token and it is not a centralised exchange, a bridge, a liquid-staking or restaking product, or a wrapped, staked or versioned product of a token that already trades. “Records no token” is what the snapshot says — a protocol on the board may still have a token its record does not carry. The snapshot is sealed: <span id="asof"></span>. Nothing here predicts whether or when a token is issued; the implied value is this entry's own claim.</p>
+    <p class="fine">Model radar-5 · Farm plans are generic DeFi actions sized from each protocol's own record; they are not investment advice. Never pay to claim anything.</p>
+  </section>
+</main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
